@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre Duas Quedas · Guia de Prova · Feudalismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Uncial+Antiqua&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --bg1:#080604; --bg2:#0f0c08; --bg3:#181209;
+    --gold:#c9a035; --gold-light:#e8c96a; --gold-dark:#7a5e1a;
+    --red:#c0392b; --red-bg:#100404;
+    --text:#ccc0a0; --cream:#f0e2c4; --cream-soft:#a89070;
+    --divider:rgba(201,160,53,0.18);
+    --tabh:52px;
+  }
+  body.light-mode{
+    --bg1:#f5f0e8; --bg2:#ede5d4; --bg3:#e3d8c2;
+    --gold:#8b6010; --gold-light:#a87818; --gold-dark:#6b4c0d;
+    --red:#a53224; --red-bg:#f7e6e0;
+    --text:#3a2c18; --cream:#2c2010; --cream-soft:#6b5636;
+    --divider:rgba(139,96,16,0.2);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg1); color:var(--text);
+    font-family:'Cormorant Garamond', serif; font-size:19px; line-height:1.7;
+    transition:background-color .5s ease, color .5s ease;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Cormorant SC', serif; font-weight:600; letter-spacing:.02em; color:var(--cream);}
+  a{color:var(--gold-light);}
+  ::selection{background:var(--gold); color:var(--bg1);}
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  }
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:2px solid var(--gold-light); outline-offset:3px;}
+
+  /* ============ PROGRESS BAR ============ */
+  .progress-bar{position:fixed; top:0; left:0; height:2px; width:0%; z-index:1000;
+    background:linear-gradient(90deg, var(--red), var(--gold-light));
+    transition:width .1s linear;}
+
+  /* ============ TAB BAR ============ */
+  .tab-bar{position:fixed; top:2px; left:0; right:0; height:var(--tabh); z-index:990;
+    display:flex; font-family:'Cormorant SC', serif;}
+  .tab{flex:1; display:flex; align-items:center; justify-content:center; gap:.4em;
+    border:none; font-size:1.02rem; letter-spacing:.06em; text-transform:uppercase;
+    transition:filter .25s ease; position:relative; padding:0 .4rem; text-align:center; line-height:1.15;}
+  .tab-guia{background:var(--bg2); color:var(--cream); border-bottom:2px solid var(--divider);}
+  .tab-guia.active{border-bottom:2px solid var(--gold);}
+  .tab-linha{background:linear-gradient(120deg,#e8c96a,#c9803a); color:#3a2308; border-bottom:2px solid transparent;}
+  .tab-linha.active{border-bottom:2px solid #7a3e10;}
+  .tab-crianca{background:linear-gradient(120deg,#8bd3d8,#f2a4c4); color:#3a1f30; border-bottom:2px solid transparent;}
+  .tab-crianca.active{border-bottom:2px solid #b3467c;}
+  .tab:not(.active){filter:brightness(.62);}
+  .tab-short{display:none;}
+  @media(max-width:640px){
+    .tab{font-size:.66rem; letter-spacing:.02em; gap:.22em; padding:0 .2rem;}
+    .tab-full{display:none;} .tab-short{display:inline;}
+  }
+  .tab-chip{position:fixed; top:9px; right:10px; z-index:995;
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:.72rem;
+    color:var(--gold-light); opacity:.9; letter-spacing:.03em; display:none;
+    background:rgba(8,6,4,0.55); padding:.2rem .6rem; border-radius:10px; backdrop-filter:blur(3px);}
+  @media(min-width:640px){.tab-chip{display:block;}}
+
+  /* ============ SUBNAV ============ */
+  .subnav{position:sticky; top:calc(var(--tabh) + 2px); z-index:900; display:flex;
+    justify-content:center; flex-wrap:wrap; gap:2px; background:var(--bg2);
+    border-bottom:1px solid var(--divider); padding:.3rem .5rem;}
+  .subnav a{display:block; padding:.5rem 1rem; font-size:.92rem; text-decoration:none;
+    color:var(--cream-soft); border:1px solid transparent; border-radius:3px;
+    letter-spacing:.03em; transition:all .25s ease; white-space:nowrap;}
+  .subnav a:hover, .subnav a.active{color:var(--gold-light); border-color:var(--divider);
+    background:rgba(201,160,53,0.08);}
+
+  /* ============ PANELS ============ */
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  /* ============ HERO ============ */
+  .hero{min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:calc(var(--tabh) + 3rem) 1.5rem 4rem;
+    position:relative; background:
+      radial-gradient(ellipse at 50% 20%, rgba(201,160,53,0.09), transparent 60%), var(--bg1);}
+  .hero-symbol{font-family:'Uncial Antiqua', serif; font-size:clamp(3.5rem,12vw,7rem);
+    color:var(--gold); text-shadow:0 0 32px rgba(201,160,53,0.35); margin-bottom:1.2rem;
+    animation:floatSym 5s ease-in-out infinite;}
+  @keyframes floatSym{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+  .hero-eyebrow{font-family:'Cormorant SC', serif; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold-light); font-size:.95rem; margin-bottom:1.4rem;}
+  .hero h1{font-size:clamp(2.6rem,7vw,5rem); line-height:1.08; max-width:16ch;}
+  .hero .subtitle{font-style:italic; color:var(--cream-soft); max-width:46ch; margin:1.6rem auto 0;
+    font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.6;}
+  .hero-meta{display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:2.4rem;}
+  .hero-meta span{border:1px solid var(--divider); padding:.5rem 1.1rem; border-radius:2px;
+    font-size:.85rem; letter-spacing:.04em; color:var(--gold-light); background:rgba(201,160,53,0.05);}
+  .hero-scroll{position:absolute; bottom:2.2rem; font-size:.78rem; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--cream-soft); animation:pulseArrow 2s ease-in-out infinite;}
+  @keyframes pulseArrow{0%,100%{opacity:.35; transform:translateY(0);}50%{opacity:1; transform:translateY(6px);}}
+
+  /* ============ PART SECTIONS ============ */
+  .part-section{max-width:1080px; margin:0 auto; padding:6rem 1.5rem 2rem; scroll-margin-top:120px;}
+  .part-header{position:relative; margin-bottom:2.6rem;}
+  .part-number{font-family:'Uncial Antiqua', serif; font-size:9rem; color:var(--gold);
+    opacity:.09; position:absolute; top:-3.4rem; left:-1rem; line-height:1; z-index:0;
+    pointer-events:none; user-select:none;}
+  .part-label{font-size:.85rem; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--gold-light); position:relative; z-index:1;}
+  .part-title{font-size:clamp(1.9rem,4vw,2.7rem); position:relative; z-index:1; margin-top:.3rem;}
+
+  .root-card{border-top:3px solid var(--gold); background:rgba(201,160,53,0.055);
+    padding:1.8rem 2rem; margin-bottom:2.6rem; font-size:1.08rem; line-height:1.75;}
+  .root-card strong{color:var(--gold-light); font-weight:600;}
+
+  .topic-card{margin-bottom:2.6rem; border-bottom:1px solid var(--divider); padding-bottom:2.4rem;}
+  .topic-card:last-child{border-bottom:none;}
+  .topic-card h3{font-size:1.5rem; margin-bottom:1rem; display:flex; align-items:center; gap:.6rem;}
+  .topic-card h3::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--gold);
+    flex-shrink:0;}
+  .topic-grid{display:grid; grid-template-columns:1fr 190px; gap:2.2rem; align-items:start;}
+  @media(max-width:760px){.topic-grid{grid-template-columns:1fr;}}
+  .topic-body p{margin-bottom:.9rem;}
+  .topic-body .cols2{columns:2; column-gap:2rem;}
+  @media(max-width:600px){.topic-body .cols2{columns:1;}}
+  .topic-margin{position:sticky; top:180px; border-left:1px solid var(--divider);
+    padding-left:1.1rem; font-size:.86rem; font-style:italic; color:var(--cream-soft); line-height:1.6;}
+  @media(max-width:760px){.topic-margin{position:static; border-left:none; border-top:1px solid var(--divider);
+    padding-left:0; padding-top:.8rem; margin-top:.4rem;}}
+
+  .hl{border-left:3px solid var(--gold); background:rgba(201,160,53,0.07); padding:1rem 1.3rem;
+    font-style:italic; margin:1.1rem 0; font-size:.98rem;}
+  .trap{border-left:3px solid var(--red); background:var(--red-bg); padding:1rem 1.3rem;
+    margin:1.1rem 0; font-size:.95rem; position:relative; padding-left:2.6rem;}
+  .trap::before{content:'⚠'; position:absolute; left:1rem; top:1rem; color:var(--red);}
+
+  table.compare{width:100%; border-collapse:collapse; margin:1.2rem 0; font-size:.92rem;}
+  table.compare th, table.compare td{border:1px solid var(--divider); padding:.6rem .8rem; text-align:left;}
+  table.compare th{color:var(--gold-light); font-family:'Cormorant SC',serif; font-weight:600;
+    letter-spacing:.03em; background:rgba(201,160,53,0.06);}
+  table.compare td{vertical-align:top;}
+
+  ul.plain{padding-left:1.3rem;}
+  ul.plain li{margin-bottom:.4rem;}
+
+  /* ============ MIND MAP ============ */
+  .mindmap-wrap{overflow-x:auto; padding:1rem 0 2rem;}
+  .mindmap-wrap svg{width:100%; min-width:640px; height:auto; display:block; margin:0 auto;}
+  .mm-node-rect{fill:var(--bg2); stroke:var(--gold); stroke-width:1.6;}
+  .mm-node-rect.crisis{stroke:var(--red); filter:drop-shadow(0 0 6px rgba(192,57,43,0.55));}
+  .mm-node-label{font-family:'Cormorant SC', serif; font-size:15px; fill:var(--cream); text-anchor:middle;}
+  .mm-node-sub{font-family:'Cormorant Garamond', serif; font-style:italic; font-size:11.5px;
+    fill:var(--cream-soft); text-anchor:middle;}
+  .mm-center-outer{fill:none; stroke:var(--gold); stroke-width:1.4; opacity:.5;}
+  .mm-center-inner{fill:var(--bg3); stroke:var(--gold); stroke-width:2;
+    filter:drop-shadow(0 0 14px rgba(201,160,53,0.55));}
+  .mm-center-label{font-family:'Uncial Antiqua', serif; font-size:20px; fill:var(--gold-light); text-anchor:middle;}
+  .mm-line{stroke:var(--gold); stroke-width:1.2; stroke-dasharray:4 4; fill:none; opacity:.55;}
+  .mm-line.crisis{stroke:var(--red);}
+
+  .chains{max-width:820px; margin:0 auto;}
+  .chain-item{border:1px solid var(--divider); margin-bottom:.7rem; background:var(--bg2);}
+  .chain-header{width:100%; background:none; border:none; color:var(--cream); text-align:left;
+    padding:1rem 1.3rem; display:flex; justify-content:space-between; align-items:center;
+    font-family:'Cormorant SC', serif; font-size:1.02rem; letter-spacing:.02em;}
+  .chain-header .plus{color:var(--gold); font-size:1.3rem; transition:transform .3s ease; flex-shrink:0; margin-left:1rem;}
+  .chain-item.open .chain-header .plus{transform:rotate(45deg);}
+  .chain-body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .chain-item.open .chain-body{max-height:600px;}
+  .chain-steps{padding:0 1.3rem 1.3rem; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center;}
+  .chain-step{background:rgba(201,160,53,0.08); border:1px solid var(--divider); padding:.5rem .9rem;
+    font-size:.88rem; border-radius:2px;}
+  .chain-arrow{color:var(--gold); font-size:1rem;}
+
+  /* ============ CONCEPTS GRID ============ */
+  .concepts-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; max-width:1080px; margin:0 auto;}
+  @media(max-width:760px){.concepts-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.concepts-grid{grid-template-columns:1fr;}}
+  .concept-card{background:var(--bg2); border:1px solid var(--divider); padding:1.5rem 1.3rem;
+    position:relative; overflow:hidden; transition:transform .25s ease, box-shadow .25s ease;}
+  .concept-card:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,0.35);}
+  .concept-card::after{content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--gold-dark), var(--gold-light));}
+  .concept-icon{font-size:1.6rem; margin-bottom:.6rem; display:block;}
+  .concept-card h4{font-size:1.15rem; margin-bottom:.4rem;}
+  .concept-card p{font-size:.88rem; color:var(--cream-soft); line-height:1.55;}
+
+  /* ============ SIMULADO ============ */
+  .sources-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2.6rem;}
+  @media(max-width:760px){.sources-grid{grid-template-columns:1fr;}}
+  .source-card{background:var(--bg2); border:1px solid var(--divider); padding:1.4rem;}
+  .source-card h4{font-size:1.05rem; color:var(--gold-light); margin-bottom:.3rem;}
+  .source-card .src-note{font-size:.78rem; font-style:italic; color:var(--cream-soft); margin-bottom:.8rem;}
+  .source-card blockquote{font-style:italic; font-size:.98rem; border-left:2px solid var(--gold);
+    padding-left:1rem; line-height:1.7;}
+  .source-card svg{width:100%; height:auto; display:block;}
+
+  .sim-question{border:1px solid var(--divider); background:var(--bg2); margin-bottom:.8rem;}
+  .sim-header{width:100%; background:none; border:none; color:var(--cream); text-align:left;
+    padding:1.1rem 1.3rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;}
+  .sim-q-text{font-family:'Cormorant Garamond', serif; font-size:1.02rem; line-height:1.55;}
+  .sim-q-tag{font-family:'Cormorant SC', serif; color:var(--gold-light); font-size:.82rem;
+    letter-spacing:.1em; text-transform:uppercase; margin-bottom:.35rem; display:block;}
+  .sim-header .plus{color:var(--gold); font-size:1.3rem; flex-shrink:0; transition:transform .3s ease;}
+  .sim-question.open .sim-header .plus{transform:rotate(45deg);}
+  .sim-body{max-height:0; overflow:hidden; transition:max-height .5s ease;}
+  .sim-question.open .sim-body{max-height:1400px;}
+  .sim-body-inner{padding:0 1.3rem 1.4rem;}
+  .badges{display:flex; gap:.5rem; margin-bottom:1rem; flex-wrap:wrap;}
+  .badge{font-size:.72rem; letter-spacing:.05em; padding:.25rem .65rem; border-radius:20px;
+    border:1px solid var(--gold); color:var(--gold-light); text-transform:uppercase;}
+  .badge.b2{border-color:var(--cream-soft); color:var(--cream-soft);}
+  .badge.topic{border-color:var(--red); color:#e07060;}
+  .badge.star{border-color:var(--gold-light); color:var(--gold-light); background:rgba(232,201,106,0.1);}
+  .sim-divider{margin:3.2rem 0 1.6rem; padding-top:2rem; border-top:1px solid var(--divider);}
+  .sim-divider h3{font-size:1.5rem; margin-bottom:.4rem;}
+  .sim-divider p{font-size:.92rem; color:var(--cream-soft); font-style:italic;}
+  .sim-block{margin-bottom:1rem;}
+  .sim-block h5{font-family:'Cormorant SC', serif; font-size:.85rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--gold-light); margin-bottom:.4rem;}
+  .sim-block p, .sim-block li{font-size:.94rem; line-height:1.65;}
+
+  /* ============ FOOTER ============ */
+  footer{text-align:center; padding:5rem 1.5rem 4rem; border-top:1px solid var(--divider); margin-top:3rem;}
+  .footer-symbol{font-family:'Uncial Antiqua', serif; color:var(--gold); font-size:1.8rem; margin-bottom:2.2rem; opacity:.8;}
+  .credit-box{display:inline-block; border:1px solid var(--divider); padding:1.6rem 2.8rem; margin-bottom:2rem;}
+  .credit-box .label{font-size:.72rem; letter-spacing:.24em; text-transform:uppercase; color:var(--cream-soft); margin-bottom:.5rem;}
+  .credit-box .name{font-family:'Cormorant SC', serif; font-size:1.5rem; color:var(--cream); margin-bottom:.3rem;}
+  .credit-box a{font-size:.92rem; text-decoration:none;}
+  .credit-box a:hover{text-decoration:underline;}
+  .footer-meta{display:flex; gap:3rem; justify-content:center; flex-wrap:wrap; font-size:.85rem;
+    color:var(--cream-soft); margin-bottom:2rem;}
+  .footer-meta strong{display:block; color:var(--cream); font-weight:500; margin-bottom:.2rem; font-family:'Cormorant Garamond',serif;}
+  .footer-line{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--cream-soft); opacity:.7;}
+
+  /* ============ MODE TOGGLE ============ */
+  .mode-toggle{position:fixed; bottom:1.6rem; right:1.6rem; width:50px; height:50px; border-radius:50%;
+    background:rgba(24,18,9,0.55); backdrop-filter:blur(6px); border:1px solid var(--divider);
+    display:flex; align-items:center; justify-content:center; font-size:1.3rem; z-index:950;
+    transition:transform .25s ease, box-shadow .25s ease;}
+  .mode-toggle:hover{transform:scale(1.1); box-shadow:0 0 18px rgba(201,160,53,0.45);}
+
+  /* ============ ALT PANEL — LINHA DO TEMPO ============ */
+  #panel-linha{background:#fbf3e3; color:#3a2308; min-height:100vh; padding:calc(var(--tabh) + 3rem) 1.2rem 5rem;
+    font-family:'Nunito', sans-serif;}
+  .lt-hero{text-align:center; max-width:640px; margin:0 auto 3rem;}
+  .lt-hero h1{font-family:'Fredoka One', cursive; color:#c9803a; font-size:clamp(1.9rem,5vw,2.8rem);
+    line-height:1.25; text-shadow:2px 2px 0 rgba(122,62,16,0.15);}
+  .lt-hero p{font-family:'Nunito',sans-serif; font-weight:600; color:#6b4423; margin-top:.8rem; font-size:1.05rem;}
+  .lt-timeline{max-width:680px; margin:0 auto; position:relative; padding-left:1.6rem;
+    border-left:4px dashed #e0b56a;}
+  .lt-item{background:#fffaf0; border:2.5px solid #7a3e10; border-radius:16px; padding:1.1rem 1.3rem;
+    margin-bottom:1.3rem; position:relative; box-shadow:5px 5px 0 rgba(122,62,16,0.18);
+    transition:transform .2s ease, box-shadow .2s ease;}
+  .lt-item:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 rgba(122,62,16,0.22);}
+  .lt-item::before{content:''; position:absolute; left:-2.05rem; top:1.3rem; width:14px; height:14px;
+    border-radius:50%; background:#c9803a; border:3px solid #fbf3e3;}
+  .lt-item.crisis{border-color:#c0392b;}
+  .lt-item.crisis::before{background:#c0392b;}
+  .lt-date{display:inline-block; font-family:'Fredoka One',cursive; background:#c9803a; color:#fff;
+    padding:.25rem .8rem; border-radius:10px; font-size:.85rem; margin-bottom:.5rem;}
+  .lt-item.crisis .lt-date{background:#c0392b;}
+  .lt-item h4{font-family:'Fredoka One',cursive; font-size:1.05rem; color:#4a2c0f; margin-bottom:.3rem; font-weight:400;}
+  .lt-item p{font-size:.92rem; color:#5c4326; line-height:1.55;}
+  .lt-postit{background:#fdf1a8; border:1px solid #e8d970; padding:1rem 1.1rem; max-width:680px;
+    margin:0 auto 1.3rem; transform:rotate(-1deg); box-shadow:3px 4px 8px rgba(0,0,0,0.12);
+    font-family:'Nunito',sans-serif; font-size:.9rem; color:#5c4b12; font-weight:700;}
+  .lt-postit:nth-of-type(even){transform:rotate(1deg);}
+
+  /* ============ ALT PANEL — MODO CRIANÇA ============ */
+  #panel-crianca{background:#fef6e4; min-height:100vh; padding:calc(var(--tabh) + 3rem) 1.2rem 5rem;
+    font-family:'Nunito', sans-serif;}
+  .kc-hero{text-align:center; max-width:560px; margin:0 auto 2.6rem;}
+  .kc-hero .kc-emoji{font-size:3.6rem; margin-bottom:.6rem; display:block;}
+  .kc-hero h1{font-family:'Fredoka One', cursive; color:#b3467c; font-size:clamp(1.7rem,5vw,2.4rem); line-height:1.3;}
+  .kc-hero p{font-weight:700; color:#5c4a6b; margin-top:.7rem; font-size:1.05rem;}
+  .kc-book{max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:1.3rem;}
+  .kc-chapter{font-family:'Fredoka One', cursive; text-align:center; font-size:1.25rem; color:#b3467c;
+    margin:1.6rem auto .2rem; max-width:600px; padding-top:1.6rem; border-top:3px dashed #f2a4c4;}
+  .kc-page{border-radius:22px; padding:1.6rem; box-shadow:5px 6px 0 rgba(0,0,0,0.1);
+    border:3px solid rgba(0,0,0,0.08);}
+  .kc-page .kc-icon{font-size:2.4rem; margin-bottom:.5rem; display:block;}
+  .kc-page h4{font-family:'Fredoka One', cursive; font-size:1.15rem; margin-bottom:.5rem; font-weight:400;}
+  .kc-page p{font-size:1.02rem; line-height:1.6; font-weight:600;}
+  .kc-page.c1{background:#d7f0ef; color:#0f4c4a;}
+  .kc-page.c2{background:#fde2ec; color:#7a1d47;}
+  .kc-page.c3{background:#fff3c4; color:#6b4f00;}
+  .kc-page.c4{background:#e3f2d3; color:#33530f;}
+  .kc-page.c5{background:#e6dcfb; color:#3d1f6b;}
+  .kc-page.c6{background:#ffe0cc; color:#7a2e00;}
+  .kc-page.c7{background:#d2e8fb; color:#0d3a63;}
+  .kc-end{text-align:center; font-family:'Fredoka One',cursive; color:#b3467c; font-size:1.25rem;
+    margin-top:.8rem; padding:1.5rem; max-width:600px; margin-left:auto; margin-right:auto;}
+
+  /* ============ SHARED SECTION LABELS ============ */
+  .sec-title-wrap{max-width:1080px; margin:0 auto; padding:0 1.5rem;}
+  .sec-title-wrap h2{font-size:clamp(1.9rem,4vw,2.5rem); margin-bottom:2.2rem;}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="tab-bar">
+  <button class="tab tab-guia active" id="tab-guia" onclick="switchTab('guia')"><span>⚜</span><span class="tab-full">Guia de Prova</span><span class="tab-short">Prova</span></button>
+  <button class="tab tab-linha" id="tab-linha" onclick="switchTab('linha')"><span>🕰</span><span class="tab-full">Linha do Tempo</span><span class="tab-short">Linha</span></button>
+  <button class="tab tab-crianca" id="tab-crianca" onclick="switchTab('crianca')"><span>🏰</span><span class="tab-full">Modo Criança</span><span class="tab-short">Criança</span></button>
+</div>
+<span class="tab-chip">@marco_polo_ofc</span>
+
+<nav class="subnav" id="subnav">
+  <a href="#inicio" class="subnav-link active">Início</a>
+  <a href="#parte1" class="subnav-link">Parte 1</a>
+  <a href="#parte2" class="subnav-link">Parte 2</a>
+  <a href="#parte3" class="subnav-link">Parte 3</a>
+  <a href="#mapa" class="subnav-link">Mapa Mental</a>
+  <a href="#simulado" class="subnav-link">Simulado</a>
+</nav>
+
+<!-- ============ PANEL: GUIA DE PROVA ============ -->
+<div class="panel active" id="panel-guia">
+
+  <section class="hero" id="inicio">
+    <div class="hero-symbol">⚜</div>
+    <div class="hero-eyebrow">Guia de Prova · História · Prof. Guido Guimarães</div>
+    <h1>Entre Duas Quedas: <br>O Mundo Feudal</h1>
+    <p class="subtitle">Da fragmentação de Roma à ascensão dos reinos — como servos, senhores e fé organizaram mil anos de história europeia.</p>
+    <div class="hero-meta">
+      <span>476 – 1453 d.C.</span>
+      <span>Prova Trimestral · Dissertativa</span>
+      <span>4 fontes históricas</span>
+    </div>
+    <div class="hero-scroll">deslize</div>
+  </section>
+
+  <!-- ============ PARTE 1 ============ -->
+  <section class="part-section" id="parte1">
+    <div class="part-header reveal">
+      <div class="part-number">I</div>
+      <div class="part-label">Parte 1 · Transição</div>
+      <h2 class="part-title">Da Queda de Roma ao Império de Carlos Magno</h2>
+    </div>
+
+    <div class="root-card reveal">
+      Entre 395 e o início do século IX, o mapa da Europa muda por completo: o <strong>Império Romano se divide</strong>, seu lado ocidental cai sob pressão dos povos germânicos, e sobre as ruínas administrativas de Roma nascem reinos novos — com destaque para o reino dos francos, que chegará ao seu apogeu com Carlos Magno. Mais do que uma ruptura, esse período é uma <strong>fusão</strong>: a Idade Média nasce da síntese entre heranças romanas e germânicas.
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>A divisão e a queda do Ocidente</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>Em 395, o imperador <strong>Teodósio</strong> divide o Império Romano entre seus dois filhos: nasce o Império Romano do Ocidente e o Império Romano do Oriente (Bizantino). O Ocidente, já enfraquecido, sofre ataques germânicos crescentes ao longo do século V e cai em <strong>476 d.C.</strong> — data convencionada como o início da Idade Média. O Oriente, mais rico e centralizado, resiste por quase mil anos a mais, até a conquista turco-otomana de 1453.</p>
+          <p>Sobre o antigo território ocidental, formam-se diversos <strong>reinos germânicos</strong>, cada um absorvendo e adaptando estruturas romanas às próprias tradições.</p>
+          <div class="trap">Não confunda: a queda de Roma não foi um colapso repentino e total. Direito, latim e catolicismo sobrevivem e se fundem à cultura germânica — evite escrever que "a civilização acabou em 476".</div>
+        </div>
+        <div class="topic-margin">O Império Romano do Oriente nunca se chamou "Bizantino" em sua época — seus próprios habitantes se viam como romanos. O termo é uma criação de historiadores posteriores.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>Heranças romanas e germânicas</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>A Idade Média não apaga Roma — ela a reprocessa. Da tradição romana, permanecem o <strong>direito romano</strong>, o <strong>latim</strong> (raiz do português, espanhol, francês e italiano) e o <strong>catolicismo</strong>, religião oficial do Império desde o Édito de Tessalônica (380). Dos germânicos vêm a vida rural, o <strong>direito consuetudinário</strong> (baseado em costumes, não em leis escritas) e o <strong>comitatus</strong> — alianças de lealdade militar entre um chefe e seus guerreiros, que mais tarde inspiram a própria lógica da vassalagem feudal.</p>
+          <table class="compare">
+            <tr><th>Aspecto</th><th>Romanos</th><th>Germânicos</th><th>Medievais</th></tr>
+            <tr><td>Direito</td><td>Direito romano</td><td>Consuetudinário</td><td>Consuetudinário</td></tr>
+            <tr><td>Poder</td><td>Centralizado</td><td>Descentralizado</td><td>Descentralizado</td></tr>
+            <tr><td>Trabalho</td><td>Escravidão em crise</td><td>Pouca escravidão</td><td>Predomínio da servidão</td></tr>
+          </table>
+        </div>
+        <div class="topic-margin">O comitatus germânico — a lealdade pessoal de guerreiros a um chefe — é frequentemente apontado como um dos embriões diretos da relação de vassalagem que estrutura o feudalismo.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>Ruralização e o nascimento da servidão</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>A crise da escravidão romana — cada vez mais cara e menos disponível — provoca êxodo urbano e o surgimento do <strong>colonato</strong>: pequenos produtores (clientes) que trabalham terras de grandes proprietários em troca de proteção. Com o tempo, esses clientes se tornam <strong>servos</strong>: presos à terra, em condição hereditária. É esse modelo, não mais a escravidão, que vai predominar na Europa medieval.</p>
+          <div class="hl">Escravidão e servidão não são sinônimos históricos — são dois regimes de trabalho distintos, com lógicas de propriedade diferentes.</div>
+          <div class="trap">Escravidão ≠ servidão. O escravo é <em>propriedade</em> (pode ser vendido); o servo está <em>preso à terra</em>, paga tributos, mas não é mercadoria. Trocar esses termos numa prova custa pontos.</div>
+        </div>
+        <div class="topic-margin">O colonato romano tardio já antecipa, séculos antes do feudalismo "oficial", a lógica de um trabalhador preso à terra que vai definir a servidão medieval.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>Os francos e a ascensão carolíngia</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>Entre os reinos germânicos, os <strong>francos</strong> se destacam, fixando-se no território da atual França. Em <strong>496</strong>, o rei <strong>Clóvis</strong> se converte ao catolicismo — um movimento estratégico que sela uma aliança duradoura entre a monarquia franca e a Igreja. Em <strong>732</strong>, os francos vencem a <strong>Batalha de Poitiers</strong>, barrando o avanço islâmico pela Europa Ocidental.</p>
+          <p>O ápice franco vem com <strong>Carlos Magno</strong>, coroado <em>"Imperador dos Romanos"</em> pelo papa em <strong>800</strong>. Sua morte, no início do século IX, deixa um vácuo de poder que será decisivo para o surgimento do feudalismo.</p>
+        </div>
+        <div class="topic-margin">Apesar de patrocinar um renascimento cultural (a "Renascença Carolíngia", com cópia de manuscritos antigos), o próprio Carlos Magno teria tido dificuldade para escrever com fluência.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTE 2 ============ -->
+  <section class="part-section" id="parte2">
+    <div class="part-header reveal">
+      <div class="part-number">II</div>
+      <div class="part-label">Parte 2 · Núcleo da Prova</div>
+      <h2 class="part-title">O Sistema Feudal</h2>
+    </div>
+
+    <div class="root-card reveal">
+      Entre os séculos <strong>IX e XV</strong>, a Europa Ocidental se organiza em torno de um sistema que estrutura poder, economia e vida social a partir da terra: o <strong>feudalismo</strong>. Sem um governo central forte, o poder se pulveriza entre senhores locais ligados por juramentos de lealdade, enquanto a maior parte da população — os servos — sustenta esse arranjo com seu trabalho. A formação do sistema é acelerada pela <strong>morte de Carlos Magno</strong>, pelo <strong>Tratado de Verdun (843)</strong>, que divide seu império, e por novas ondas de invasão — vikings ao norte, árabes ao sul, húngaros a leste — que forçam a construção de castelos e o fortalecimento de uma nobreza guerreira local.
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>Suserania e vassalagem</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>O feudalismo se sustenta sobre um vínculo pessoal entre nobres: o <strong>suserano</strong>, nobre mais poderoso, doa um feudo (terra) a um <strong>vassalo</strong>, que em troca jura lealdade — auxílio militar, fidelidade, conselho. Essa hierarquia entre nobres, consolidada a partir de costumes germânicos e da própria prática carolíngia, cria uma cadeia de obrigações que substitui a autoridade centralizada de um Estado.</p>
+          <div class="hl">O feudalismo não é apenas "a Idade Média" — é um sistema específico de relações de suserania/vassalagem, servidão e poder fragmentado, dominante entre os séculos IX e XV.</div>
+        </div>
+        <div class="topic-margin">Um mesmo nobre podia ser vassalo de um senhor e, ao mesmo tempo, suserano de outros nobres menores — as lealdades formavam cadeias, não uma pirâmide simples de dois níveis.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>A sociedade estamental</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>A sociedade medieval se divide em três ordens, cada uma com uma função definida por nascimento, não por escolha ou mérito:</p>
+          <ul class="plain">
+            <li><strong>Clero</strong> (oratores) — reza e cuida da salvação das almas</li>
+            <li><strong>Nobreza</strong> (bellatores) — guerreia e protege</li>
+            <li><strong>Camponeses/servos</strong> (laboratores) — trabalha e sustenta as outras duas ordens</li>
+          </ul>
+          <div class="hl">A posição social era definida pelo nascimento, e essa hierarquia era apresentada como vontade de Deus — o que a tornava, aos olhos da época, praticamente inquestionável. A mobilidade social era baixíssima.</div>
+        </div>
+        <div class="topic-margin">Os termos latinos <em>oratores, bellatores</em> e <em>laboratores</em> ("os que rezam, os que guerreiam, os que trabalham") resumem bem essa lógica tripartite de funções sociais fixas.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>Obrigações e tributos dos servos</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>Em troca da terra e da proteção do senhor feudal, os servos deviam uma série de obrigações:</p>
+          <div class="cols2">
+            <ul class="plain">
+              <li><strong>Corveia</strong> — trabalho gratuito na terra do senhor</li>
+              <li><strong>Talha</strong> — parte da própria produção</li>
+              <li><strong>Banalidade</strong> — taxa pelo uso de moinho, forno, prensa</li>
+              <li><strong>Capitação</strong> — imposto por pessoa</li>
+              <li><strong>Mão-morta</strong> — taxa de herança</li>
+              <li><strong>Tostão de Pedro</strong> — dízimo pago à Igreja</li>
+            </ul>
+          </div>
+          <div class="trap">Provas gostam de trocar os nomes desses tributos entre si. Fixe pelo menos: corveia = trabalho; talha = produção; tostão de Pedro = Igreja.</div>
+        </div>
+        <div class="topic-margin">Note que o servo sustentava, ao mesmo tempo, o senhor feudal (tributos) e a Igreja (dízimo) — uma dupla carga que reforça por que o clero e a nobreza eram as ordens "sustentadas".</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTE 3 ============ -->
+  <section class="part-section" id="parte3">
+    <div class="part-header reveal">
+      <div class="part-number">III</div>
+      <div class="part-label">Parte 3 · Contato e Crise</div>
+      <h2 class="part-title">O Mundo Islâmico, o Renascimento Comercial e o Fim do Feudalismo</h2>
+    </div>
+
+    <div class="root-card reveal">
+      Enquanto a Europa feudal se organiza em torno de seus feudos, outro mundo floresce ao sul e ao leste: o <strong>império islâmico</strong>, vasto, plural e cientificamente avançado. O contato — muitas vezes hostil — entre esses dois universos, somado a um <strong>renascimento comercial</strong> a partir do século XI e a uma sequência de crises no <strong>século XIV</strong>, vai lentamente desmontar as bases do sistema feudal.
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>Os árabes e o Islamismo</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>Antes do Islã, os árabes eram um povo da Península Arábica, organizado em tribos descentralizadas e majoritariamente politeístas. No século VII, <strong>Maomé</strong> funda o Islamismo; a <strong>Hégira (622 d.C.)</strong> — sua migração de Meca a Medina — marca o início do calendário islâmico e o começo da unificação política da região.</p>
+          <p>É importante não confundir dois conceitos: <strong>árabe</strong> é etnia; <strong>muçulmano</strong> é quem segue a religião islâmica. Com a expansão dos séculos VII–VIII, o mundo islâmico passa a incluir persas, turcos, berberes, curdos e outros povos — nem todo muçulmano é árabe.</p>
+          <p>Os árabes preservam e traduzem obras greco-romanas, e sua hegemonia no Mediterrâneo entre os séculos VIII e XI dificulta o comércio europeu — um fator que, séculos depois, vai motivar o interesse europeu em reabrir essas rotas.</p>
+          <div class="hl">Diferente da intolerância religiosa da Cristandade medieval, os califados islâmicos permitiam que cristãos e judeus — os "Povos do Livro" — mantivessem sua fé mediante o pagamento de um tributo, a <em>jizya</em>: um modelo de convivência bem mais plural do que a Europa da época.</div>
+          <div class="trap">Não iguale a visão europeia medieval sobre os muçulmanos à realidade histórica do mundo islâmico. Enquanto a Europa vivia retração científica, o mundo islâmico vivia um ápice em matemática, filosofia e, sobretudo, medicina — bem antes de boa parte desse saber "retornar" à Europa.</div>
+        </div>
+        <div class="topic-margin">Muitas obras de Aristóteles só chegaram à Europa Ocidental através de traduções e comentários árabes — a "ponte" islâmica foi essencial para o próprio Renascimento europeu, séculos depois.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>O renascimento comercial e urbano</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>A partir do século XI, novas técnicas agrícolas — arado de ferro, ferraduras, rotação de culturas, moinhos — geram excedentes de produção. As Cruzadas, ao reabrirem rotas no Mediterrâneo, favorecem o ressurgimento das feiras medievais. Surgem os <strong>burgos</strong> (cidades) e os <strong>burgueses</strong>, organizados em <strong>corporações de ofício</strong> (guildas).</p>
+          <p>O resultado é estrutural: os feudos deixam de ser totalmente autossuficientes, e o comércio volta a ganhar peso na economia europeia — um dos primeiros sinais de desgaste do modelo feudal clássico.</p>
+        </div>
+        <div class="topic-margin">Os "Livros de Horas" — como as Riquíssimas Horas do Duque de Berry — ilustram esse período com cenas do cotidiano medieval, hoje uma das principais fontes visuais dos historiadores para o período.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>Inquisição e intolerância</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>Em <strong>1231</strong>, é criado o <strong>Tribunal do Santo Ofício</strong> (Santa Inquisição), tribunal eclesiástico voltado a julgar heresias — mas com forte interesse político de reforçar o poder da Igreja. Hereges, pagãos, supostas "bruxas", judeus e muçulmanos são perseguidos, muitas vezes com confissões extraídas sob tortura.</p>
+          <p>O caso de <strong>Joana d'Arc</strong> é emblemático: camponesa que liderou tropas francesas na Guerra dos Cem Anos, foi condenada por heresia em <strong>1431</strong> — sua condição de mulher e camponesa pesou no julgamento — e reabilitada apenas em <strong>1455</strong>, após a vitória francesa mudar o contexto político.</p>
+        </div>
+        <div class="topic-margin">A reabilitação de Joana d'Arc não foi um reconhecimento espontâneo de erro judicial — foi um movimento político, conveniente à França vitoriosa.</div>
+      </div>
+    </div>
+
+    <div class="topic-card reveal">
+      <h3>A crise do século XIV e o fim do feudalismo</h3>
+      <div class="topic-grid">
+        <div class="topic-body">
+          <p>Uma sequência de choques desestabiliza definitivamente o sistema feudal:</p>
+          <ul class="plain">
+            <li><strong>Grande Fome (1315–1317)</strong> — colheitas fracassadas, fome generalizada</li>
+            <li><strong>Peste Negra (1340–1350)</strong> — cerca de um terço da população europeia morre</li>
+            <li><strong>Guerra dos Cem Anos (1337–1453)</strong> — conflito prolongado entre França e Inglaterra</li>
+            <li><strong>Revoltas camponesas</strong> — resposta à miséria e à exploração</li>
+          </ul>
+          <div class="trap">A Peste Negra não foi a única causa da crise do século XIV — some-se à Grande Fome e à Guerra dos Cem Anos. Bancas gostam de testar causas conjugadas, não uma causa isolada.</div>
+          <p>O resultado é o enfraquecimento da nobreza e do clero, que passam a apoiar a <strong>centralização do poder real</strong> — o embrião das monarquias nacionais que vão substituir o feudalismo nos séculos seguintes.</p>
+        </div>
+        <div class="topic-margin">A Guerra dos Cem Anos termina exatamente em 1453 — o mesmo ano da queda de Constantinopla, o marco tradicional do fim da Idade Média.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAPA MENTAL ============ -->
+  <section class="part-section" id="mapa">
+    <div class="part-header reveal">
+      <div class="part-number">☙</div>
+      <div class="part-label">Síntese Visual</div>
+      <h2 class="part-title">Mapa Mental do Feudalismo</h2>
+    </div>
+
+    <div class="mindmap-wrap reveal">
+      <svg viewBox="0 0 800 700" xmlns="http://www.w3.org/2000/svg">
+        <line class="mm-line" x1="400" y1="290" x2="400" y2="150"/>
+        <line class="mm-line" x1="455" y1="320" x2="580" y2="250"/>
+        <line class="mm-line" x1="455" y1="380" x2="580" y2="450"/>
+        <line class="mm-line" x1="400" y1="410" x2="400" y2="565"/>
+        <line class="mm-line crisis" x1="345" y1="380" x2="220" y2="450"/>
+        <line class="mm-line crisis" x1="345" y1="320" x2="220" y2="250"/>
+
+        <rect class="mm-node-rect" x="315" y="45" width="170" height="90" rx="2"/>
+        <text class="mm-node-label" x="400" y="80">Queda de Roma</text>
+        <text class="mm-node-sub" x="400" y="102">476 d.C. — origem do processo</text>
+
+        <rect class="mm-node-rect" x="540" y="175" width="170" height="90" rx="2"/>
+        <text class="mm-node-label" x="625" y="210">Suserania</text>
+        <text class="mm-node-sub" x="625" y="228">e Vassalagem</text>
+        <text class="mm-node-sub" x="625" y="246">vínculo entre nobres</text>
+
+        <rect class="mm-node-rect" x="540" y="435" width="170" height="90" rx="2"/>
+        <text class="mm-node-label" x="625" y="470">Sociedade</text>
+        <text class="mm-node-sub" x="625" y="488">Estamental</text>
+        <text class="mm-node-sub" x="625" y="506">clero · nobreza · servos</text>
+
+        <rect class="mm-node-rect" x="315" y="565" width="170" height="90" rx="2"/>
+        <text class="mm-node-label" x="400" y="600">Servidão</text>
+        <text class="mm-node-sub" x="400" y="618">e tributos ao senhor</text>
+
+        <rect class="mm-node-rect crisis" x="90" y="435" width="170" height="90" rx="2"/>
+        <text class="mm-node-label" x="175" y="470">Crise do</text>
+        <text class="mm-node-sub" x="175" y="488">Século XIV</text>
+        <text class="mm-node-sub" x="175" y="506">fome · peste · guerra</text>
+
+        <rect class="mm-node-rect crisis" x="90" y="175" width="170" height="90" rx="2"/>
+        <text class="mm-node-label" x="175" y="210">Fim do</text>
+        <text class="mm-node-sub" x="175" y="228">Feudalismo</text>
+        <text class="mm-node-sub" x="175" y="246">centralização real</text>
+
+        <circle class="mm-center-outer" cx="400" cy="350" r="92"/>
+        <circle class="mm-center-inner" cx="400" cy="350" r="72"/>
+        <text class="mm-center-label" x="400" y="345">FEUDA-</text>
+        <text class="mm-center-label" x="400" y="368">LISMO</text>
+      </svg>
+    </div>
+
+    <div class="chains reveal">
+      <div class="chain-item">
+        <button class="chain-header" onclick="toggleAccordion(this)">Da Queda de Roma ao Feudo <span class="plus">+</span></button>
+        <div class="chain-body"><div class="chain-steps">
+          <span class="chain-step">Queda de Roma (476)</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Ruralização e êxodo urbano</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Retração do comércio</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Feudos autossuficientes</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Consolidação do feudalismo</span>
+        </div></div>
+      </div>
+      <div class="chain-item">
+        <button class="chain-header" onclick="toggleAccordion(this)">De Carlos Magno à Fragmentação <span class="plus">+</span></button>
+        <div class="chain-body"><div class="chain-steps">
+          <span class="chain-step">Carlos Magno coroado (800)</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Morte de Carlos Magno</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Tratado de Verdun (843)</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Invasões (vikings, árabes, húngaros)</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Poder descentralizado nos senhores locais</span>
+        </div></div>
+      </div>
+      <div class="chain-item">
+        <button class="chain-header" onclick="toggleAccordion(this)">Do Arado à Cidade <span class="plus">+</span></button>
+        <div class="chain-body"><div class="chain-steps">
+          <span class="chain-step">Novas técnicas agrícolas</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Excedentes de produção</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Cruzadas reabrem o Mediterrâneo</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Surgimento dos burgos e burgueses</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Feudos perdem autossuficiência</span>
+        </div></div>
+      </div>
+      <div class="chain-item">
+        <button class="chain-header" onclick="toggleAccordion(this)">A Crise que Encerrou uma Era <span class="plus">+</span></button>
+        <div class="chain-body"><div class="chain-steps">
+          <span class="chain-step">Grande Fome (1315–17)</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Peste Negra (1340–50)</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Guerra dos Cem Anos</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Revoltas camponesas</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Nobreza e clero enfraquecidos</span><span class="chain-arrow">→</span>
+          <span class="chain-step">Centralização das monarquias nacionais</span>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONCEITOS-CHAVE ============ -->
+  <section class="part-section" id="conceitos">
+    <div class="sec-title-wrap reveal"><h2>Grade de Conceitos-Chave</h2></div>
+    <div class="concepts-grid reveal">
+      <div class="concept-card"><span class="concept-icon">🏰</span><h4>Feudo</h4><p>Unidade de terra autossuficiente, base econômica do sistema feudal.</p></div>
+      <div class="concept-card"><span class="concept-icon">👑</span><h4>Suserania</h4><p>Posição do nobre que doa terra e proteção a um vassalo.</p></div>
+      <div class="concept-card"><span class="concept-icon">⚔️</span><h4>Vassalagem</h4><p>Posição do nobre que recebe o feudo e jura lealdade militar.</p></div>
+      <div class="concept-card"><span class="concept-icon">⛪</span><h4>Clero (Oratores)</h4><p>Primeira ordem — função de orar e administrar a fé.</p></div>
+      <div class="concept-card"><span class="concept-icon">🛡️</span><h4>Nobreza (Bellatores)</h4><p>Segunda ordem — função de guerrear e proteger.</p></div>
+      <div class="concept-card"><span class="concept-icon">🌾</span><h4>Servidão (Laboratores)</h4><p>Terceira ordem — trabalho preso à terra, sustenta as demais.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ SIMULADO ============ -->
+  <section class="part-section" id="simulado">
+    <div class="part-header reveal">
+      <div class="part-number">§</div>
+      <div class="part-label">Treino Dissertativo</div>
+      <h2 class="part-title">Simulado — Crítica das Fontes</h2>
+    </div>
+
+    <div class="sources-grid reveal">
+      <div class="source-card">
+        <h4>Fonte I — Um olhar europeu sobre o Oriente</h4>
+        <div class="src-note">Texto ilustrativo, adaptado no estilo de relatos de viajantes medievais como Marco Polo — uso didático para análise de fontes.</div>
+        <blockquote>"Atravessando aquelas terras, encontrei um povo que segue uma lei que tenho por detestável e falsa, devota de um profeta que não reconheço. Entre os turcos ali, poucos conhecem as letras ou os costumes que tenho por civilizados — gente, em sua maioria, ignorante e rústica. Ainda assim, devo reconhecer que suas cidades guardam riquezas e um comércio que poucas terras nossas poderiam igualar."</blockquote>
+      </div>
+      <div class="source-card">
+        <h4>Fonte II — Mapa: Cristandade, expansão islâmica e a rota ao Oriente</h4>
+        <div class="src-note">Diagrama original (séc. XIII–XV), não reprodução de mapa histórico.</div>
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="400" height="300" fill="var(--bg1)"/>
+          <ellipse cx="120" cy="150" rx="95" ry="110" fill="rgba(201,160,53,0.1)" stroke="var(--gold)" stroke-width="1"/>
+          <text x="120" y="70" class="mm-node-sub" style="font-size:12px" text-anchor="middle" fill="var(--gold-light)">CRISTANDADE</text>
+          <ellipse cx="260" cy="170" rx="120" ry="95" fill="rgba(192,57,43,0.09)" stroke="var(--red)" stroke-width="1"/>
+          <text x="270" y="230" class="mm-node-sub" style="font-size:12px" text-anchor="middle" fill="var(--red)">EXPANSÃO ISLÂMICA</text>
+          <circle cx="205" cy="120" r="5" fill="var(--gold-light)"/>
+          <text x="205" y="105" class="mm-node-sub" style="font-size:10px" text-anchor="middle">Constantinopla · 1453</text>
+          <path d="M 205 120 Q 320 60 380 90" fill="none" stroke="var(--gold-light)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="330" y="55" class="mm-node-sub" style="font-size:10px" text-anchor="middle">rota ao Oriente</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sim-questions reveal">
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 1 · Nível básico</span>
+          <span class="sim-q-text">Segundo a Fonte I, como o autor descreve a religião e o povo do Oriente? Que tipo de julgamento — analisar uma cultura estranha usando os próprios valores como padrão — está em jogo aqui?</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge">Fonte I</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>O autor descreve a religião como "detestável e falsa" e os turcos como "ignorantes e rústicos" — um julgamento de valor, não uma descrição neutra. Esse tipo de julgamento é o <strong>etnocentrismo</strong>: avaliar outra cultura usando os padrões da própria cultura como se fossem os únicos corretos. A resposta deve conectar isso ao princípio de que nenhum documento histórico é uma "fotografia" neutra do passado.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Defina o termo etnocentrismo antes de aplicá-lo à fonte. Cite os dois trechos da fonte entre aspas para sustentar o argumento.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não trate a fala do autor como um fato objetivo sobre o Oriente — ela é um dado sobre o próprio observador.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 2 · Nível intermediário</span>
+          <span class="sim-q-text">A Fonte II mostra a extensão do mundo islâmico entre os séculos VIII e XV. Compare a visão da Fonte I com o que se sabe sobre esse império — diversidade étnica, tolerância religiosa (jizya) e avanços científicos. Por que existe essa distância entre o relato e a realidade histórica?</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge">Fonte I</span><span class="badge b2">Fonte II</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>Enquanto a Fonte I retrata um povo "ignorante", a realidade histórica mostra um império etnicamente plural (árabes, persas, turcos, curdos, berberes), que praticava tolerância religiosa formal com cristãos e judeus mediante a jizya, e vivia um período de intensa produção científica — sobretudo em medicina e matemática — enquanto a Europa passava por retração cultural. A distância se explica pelo etnocentrismo somado ao contexto de rivalidade religiosa e militar (Cruzadas), que fazia o europeu enxergar o islâmico quase exclusivamente como inimigo religioso.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Estruture a resposta em contraste direto: o que a Fonte I diz × o que a Fonte II e o conhecimento histórico mostram. Termine explicando a causa da distorção, não apenas descrevendo-a.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não resuma o mundo islâmico apenas como "árabe" — a diversidade étnica é justamente um dos pontos que desmontam o estereótipo da fonte.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 3 · Nível avançado — síntese</span>
+          <span class="sim-q-text">A Europa que produzia relatos como o da Fonte I era, ela mesma, organizada em uma sociedade estamental rígida, com forte intolerância religiosa interna (Tribunal do Santo Ofício). Relacione a estrutura de poder do feudalismo europeu — hierarquia, papel central da Igreja, baixa mobilidade social — com o modo como os europeus julgavam o mundo islâmico como "o outro".</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge">Fonte I</span><span class="badge b2">Fonte II</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>A resposta de nível mais alto argumenta que a intolerância externa (etnocentrismo em relação ao Islã) e a intolerância interna (perseguição a hereges pela Inquisição) derivam da mesma lógica: uma ordem social justificada como vontade divina, centrada na Igreja Católica, que define quem está "dentro" (cristão, fiel à hierarquia estamental) e quem está "fora" (herege, infiel). O feudalismo não é apenas um sistema econômico — é também um sistema de legitimação religiosa do poder, e é essa mesma lógica que despreza tanto o servo que questiona sua posição quanto o muçulmano que professa outra fé.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Não trate feudalismo e visão sobre o Islã como dois temas separados — o ponto da questão é a conexão. Use o conceito de "ordem legítima definida pela Igreja" como fio condutor entre os dois.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Evite uma resposta que apenas liste, separadamente, "características do feudalismo" e "características do etnocentrismo" sem de fato argumentar a relação causal entre elas.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-divider">
+        <h3>Questões Bônus — Nível Difícil</h3>
+        <p>Sete questões extras pra quem já manda bem no básico: mais síntese, menos resumo.</p>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 4 · Feudalismo — Difícil</span>
+          <span class="sim-q-text">O feudalismo é frequentemente descrito como um sistema "sem Estado". No entanto, ele possui uma estrutura hierárquica reconhecível (suserania/vassalagem) e capacidade de mobilização militar considerável — como em Poitiers e nas Cruzadas. É mais preciso dizer que o feudalismo representa a AUSÊNCIA de organização política, ou uma FORMA ALTERNATIVA de organização política? Fundamente com suserania/vassalagem, sociedade estamental e o papel da Igreja.</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge topic">Feudalismo</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>A resposta mais sólida rejeita a ideia de "ausência" pura: o feudalismo não tem um Estado centralizado nos moldes modernos (burocracia, exército permanente único, impostos uniformes), mas possui organização política — só que distribuída em camadas de lealdade pessoal (suserania/vassalagem), reforçada por uma ordem social justificada religiosamente (estamentos, papel da Igreja) e capaz de mobilização coletiva quando necessário. Poder disperso não é o mesmo que poder inexistente.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Comece definindo o que caracterizaria um "Estado" no sentido moderno, para então mostrar por contraste o que o feudalismo tem e não tem. Evite responder só "sim" ou "não" — a pergunta pede uma reformulação do próprio conceito.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não trate "descentralizado" como sinônimo de "caótico" ou "sem regras" — o feudalismo tinha regras muito claras, só que locais e pessoais, não centrais e impessoais.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 5 · Árabes & Cruzadas — Difícil</span>
+          <span class="sim-q-text">As Cruzadas costumam ser lembradas como guerras religiosas entre Cristandade e Islã. Porém, o mesmo processo também "reabriu" o Mediterrâneo ao comércio europeu. Como um único fenômeno histórico pode funcionar, ao mesmo tempo, como instrumento de intolerância religiosa E como catalisador de contato comercial e cultural? Que outro conteúdo do guia mostra essa mesma contradição?</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge topic">Árabes &amp; Cruzadas</span><span class="badge">Fonte I</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>As Cruzadas foram simultaneamente um conflito religioso-militar (a mesma lógica de intolerância vista na Inquisição) e uma ponte involuntária de contato: ao mobilizar exércitos e rotas até o Oriente, reaproximaram a Europa de mercadorias, técnicas e conhecimentos que o mundo islâmico havia preservado e desenvolvido. A mesma contradição aparece na Fonte I: o relato chama a religião de "detestável", mas reconhece a riqueza e o comércio das cidades orientais.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Nomeie explicitamente essa dupla função (conflito + contato) como uma coisa só, não como "dois efeitos separados". A conexão com a Fonte I é o que eleva a resposta de boa para excelente.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não escreva que as Cruzadas foram "só" religiosas ou "só" comerciais — a pergunta pede exatamente a tensão entre as duas coisas.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 6 · Árabes & Cruzadas — Difícil</span>
+          <span class="sim-q-text">Assuma o papel de um historiador respondendo à Fonte I. Construa, em até três argumentos, uma refutação da ideia de que os povos do mundo islâmico eram "ignorantes e rústicos", usando apenas informações presentes neste guia.</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge topic">Árabes &amp; Cruzadas</span><span class="badge">Fonte I</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>Três argumentos possíveis: (1) diversidade e sofisticação política — o império integrava persas, turcos, curdos e berberes, com estruturas de governo complexas; (2) tolerância institucionalizada — a jizya permitia a cristãos e judeus manterem sua fé, algo ausente na Europa cristã da época; (3) produção científica — avanços em matemática, filosofia e medicina, além da preservação de obras greco-romanas que a própria Europa recuperaria depois. Uma resposta forte usa os três de forma articulada, não como lista solta.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Escreva literalmente como um historiador rebatendo um cronista — frases como "o relato ignora que..." ajudam a manter o foco em refutação, não em resumo.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não vire uma defesa emocional ("isso é preconceito e pronto") sem sustentar com os três pontos concretos do guia.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 7 · Árabes & Cruzadas — Difícil</span>
+          <span class="sim-q-text">A Batalha de Poitiers (732) costuma ser apresentada como o momento que "salvou" a Europa de uma conquista islâmica. Que problema surge ao atribuir tanto peso causal a uma única batalha? Pense nos limites logísticos de qualquer expansão militar, e no fato de que uma "Europa Ocidental cristã unificada" ainda não existia daquela forma em 732.</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge topic">Árabes &amp; Cruzadas</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>Atribuir a um só evento militar a explicação de um processo de séculos é sedutor, mas historiograficamente frágil — é o problema da "batalha decisiva" como narrativa. Toda expansão militar tem limites naturais de logística e distância, então é discutível se os árabes avançariam indefinidamente mesmo sem Poitiers. Além disso, tratar o resultado como "salvando a Europa" projeta uma identidade cristã unificada que, no século VIII, ainda estava em formação — os francos lutavam por interesses locais, não por um projeto continental.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Esta questão é sobre COMO se escreve história, não sobre o fato em si — mantenha o foco na crítica ao modelo explicativo, não na negação do evento.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não negue que Poitiers aconteceu ou foi relevante — o ponto é questionar o peso explicativo dado a ela, não o evento em si.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 8 · Crise do Século XIV — Difícil</span>
+          <span class="sim-q-text">A crise do século XIV reúne Grande Fome (1315–17), Peste Negra (1340–50), Guerra dos Cem Anos (1337–1453) e revoltas camponesas. Esses fatores são simultâneos, ou formam uma sequência de crises que se acumulam? Use as datas para justificar.</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge topic">Crise do Séc. XIV</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>As datas mostram sequência, não simultaneidade: a Grande Fome (1315–17) já enfraquece a população antes mesmo de a Guerra dos Cem Anos começar (1337); a Peste Negra (1340–50) chega nos primeiros anos da guerra, atingindo uma população já fragilizada pela fome e pelos custos do conflito; as revoltas camponesas surgem como resposta a esse acúmulo, não como ponto de partida. Não são quatro causas isoladas e paralelas, mas crises que se sobrepõem ao longo de quase um século.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Monte uma linha do tempo dentro da própria resposta (mesmo em texto corrido) — isso demonstra que você enxergou a sequência, não só listou os nomes.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não escreva que "a crise do século XIV foi causada pela Peste Negra" como se fosse a única ou a primeira causa — a fome vem antes, e a guerra é praticamente concomitante.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 9 · Crise do Século XIV — Difícil</span>
+          <span class="sim-q-text">Por que uma crise que enfraquece a nobreza e o clero fortalece, paradoxalmente, o poder dos reis? Que tipo de poder o rei ganha exatamente quando os senhores feudais individuais perdem força?</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge topic">Crise do Séc. XIV</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>Com a nobreza local enfraquecida — mortes pela peste, custos da guerra, revoltas que ameaçam a ordem —, os senhores perdem capacidade de sozinhos garantir proteção e estabilidade. Isso empurra população e nobres menores a buscar uma autoridade maior: o rei. O paradoxo é que a mesma crise que destrói a base econômica e militar dos senhores locais fortalece a legitimidade e a necessidade prática de um poder centralizado — o rei passa a concentrar funções (justiça, defesa, arrecadação) antes pulverizadas entre múltiplos senhores.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>Explique o mecanismo, não só o resultado: descreva passo a passo como a fraqueza local vira força central.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não diga apenas "o rei ficou mais forte" sem explicar o porquê — a pergunta pede exatamente esse mecanismo.</p></div>
+        </div></div>
+      </div>
+
+      <div class="sim-question">
+        <button class="sim-header" onclick="toggleAccordion(this)">
+          <div><span class="sim-q-tag">Questão 10 · Surpresa — Muito Difícil</span>
+          <span class="sim-q-text">A Fonte I usa linguagem de julgamento moral sobre um povo estrangeiro ("lei detestável", "gente ignorante e rústica"). O caso de Joana d'Arc — condenada por heresia em 1431 em boa parte por ser mulher e camponesa, e reabilitada só em 1455, quando ficou politicamente conveniente — revela outro tipo de julgamento, agora dentro da própria Cristandade. O que esses dois casos têm em comum como MECANISMO de poder, mesmo tendo alvos totalmente diferentes — um estrangeiro muçulmano, de fora; uma camponesa cristã, de dentro?</span></div>
+          <span class="plus">+</span>
+        </button>
+        <div class="sim-body"><div class="sim-body-inner">
+          <div class="badges"><span class="badge">Fonte I</span><span class="badge star">★ Surpresa</span></div>
+          <div class="sim-block"><h5>Gabarito comentado</h5><p>Em ambos os casos, uma autoridade central (a Cristandade, estruturada pela Igreja e pela sociedade estamental) define quem tem legitimidade para falar, existir ou ser julgado — e usa categorias de diferença (religião estrangeira, ou gênero + classe social) para justificar exclusão ou punição. O muçulmano é rebaixado por não seguir a "lei verdadeira"; Joana d'Arc é condenada, entre outros motivos, por ocupar um papel que sua posição social e seu gênero, na lógica da época, não deveriam permitir. O mecanismo comum: uma ordem hierárquica apresentada como natural ou divina usa a diferença do "outro" — externo ou interno — para reforçar suas próprias fronteiras de legitimidade. A reabilitação política de Joana d'Arc em 1455 reforça o argumento: a mudança não veio de reconhecimento de justiça, mas de conveniência política — o julgamento nunca foi puramente religioso ou moral, e sim uma ferramenta de poder.</p></div>
+          <div class="sim-block"><h5>Dicas de redação</h5><p>O desafio é não comparar os CONTEÚDOS dos julgamentos (religião × gênero/classe são coisas diferentes), mas a ESTRUTURA por trás dos dois. Use explicitamente uma palavra como "mecanismo" ou "lógica de poder" para deixar claro o nível da comparação.</p></div>
+          <div class="sim-block"><h5>Armadilha a evitar</h5><p>Não trate os dois casos como "a mesma coisa" — são situações diferentes (alteridade religiosa/cultural × gênero e classe internos). O que se pede é o paralelo estrutural, não uma equivalência literal.</p></div>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-symbol reveal">⚜</div>
+    <div class="credit-box reveal">
+      <div class="label">Feito por</div>
+      <div class="name">Marco Polo</div>
+      <a href="https://instagram.com/marco_polo_ofc" target="_blank" rel="noopener">@marco_polo_ofc</a>
+    </div>
+    <div class="footer-meta reveal">
+      <div><strong>Materiais fornecidos por</strong>Prof. Guido Guimarães</div>
+      <div><strong>Declaração educacional</strong>Feito de forma independente, para fins de estudo</div>
+    </div>
+    <div class="footer-line reveal">História · Feudalismo · Uso Educacional Não Comercial</div>
+  </footer>
+
+</div>
+
+<!-- ============ PANEL: LINHA DO TEMPO ============ -->
+<div class="panel" id="panel-linha">
+  <div class="lt-hero">
+    <h1>De Roma a Constantinopla, em 14 Marcos</h1>
+    <p>A Idade Média inteira, do início ao fim, em ordem — pra revisar rapidinho antes da prova.</p>
+  </div>
+
+  <div class="lt-postit">💡 Bizantino? Os dois impérios eram "romanos" na cabeça deles — Ocidente e Oriente eram uma coisa só até 395!</div>
+
+  <div class="lt-timeline">
+    <div class="lt-item"><span class="lt-date">395</span><h4>Divisão do Império Romano</h4><p>Teodósio divide o império entre seus filhos: Ocidente e Oriente.</p></div>
+    <div class="lt-item crisis"><span class="lt-date">476</span><h4>Queda de Roma (Ocidente)</h4><p>Marco tradicional do início da Idade Média.</p></div>
+    <div class="lt-item"><span class="lt-date">496</span><h4>Conversão de Clóvis</h4><p>Rei franco se converte ao catolicismo — aliança com a Igreja.</p></div>
+    <div class="lt-item"><span class="lt-date">622</span><h4>Hégira</h4><p>Migração de Maomé; início do calendário islâmico.</p></div>
+    <div class="lt-item"><span class="lt-date">732</span><h4>Batalha de Poitiers</h4><p>Francos barram o avanço islâmico na Europa Ocidental.</p></div>
+    <div class="lt-item"><span class="lt-date">800</span><h4>Coroação de Carlos Magno</h4><p>Coroado "Imperador dos Romanos" pelo papa.</p></div>
+    <div class="lt-item"><span class="lt-date">814</span><h4>Morte de Carlos Magno</h4><p>Início da fragmentação do império carolíngio.</p></div>
+    <div class="lt-item"><span class="lt-date">843</span><h4>Tratado de Verdun</h4><p>Divisão do império entre os netos de Carlos Magno.</p></div>
+    <div class="lt-item"><span class="lt-date">1231</span><h4>Tribunal do Santo Ofício</h4><p>Criação da Inquisição, tribunal contra heresias.</p></div>
+    <div class="lt-item crisis"><span class="lt-date">1315–17</span><h4>Grande Fome</h4><p>Colheitas fracassadas, fome generalizada na Europa.</p></div>
+    <div class="lt-item crisis"><span class="lt-date">1337–1453</span><h4>Guerra dos Cem Anos</h4><p>Conflito prolongado entre França e Inglaterra.</p></div>
+    <div class="lt-item crisis"><span class="lt-date">1340–50</span><h4>Peste Negra</h4><p>Cerca de 1/3 da população europeia morre.</p></div>
+    <div class="lt-item"><span class="lt-date">1431</span><h4>Condenação de Joana d'Arc</h4><p>Julgada por heresia; reabilitada em 1455.</p></div>
+    <div class="lt-item crisis"><span class="lt-date">1453</span><h4>Queda de Constantinopla</h4><p>Fim do Império Bizantino — marco final da Idade Média.</p></div>
+  </div>
+
+  <div class="lt-postit">📌 Perceba: a Guerra dos Cem Anos e a queda de Constantinopla terminam no MESMO ano — 1453. Ótimo gancho pra fechar uma redação.</div>
+</div>
+
+<!-- ============ PANEL: MODO CRIANÇA ============ -->
+<div class="panel" id="panel-crianca">
+  <div class="kc-hero">
+    <span class="kc-emoji">🏰👑</span>
+    <h1>Era uma vez... um mundo cheio de castelos!</h1>
+    <p>A história completa do guia, bem devagarinho, do jeitinho que se conta pra quem tem 5 aninhos. 💛</p>
+  </div>
+  <div class="kc-book">
+
+    <div class="kc-chapter">Capítulo 1 · Como Tudo Começou</div>
+
+    <div class="kc-page c1">
+      <span class="kc-icon">✂️</span>
+      <h4>A Grande Divisão</h4>
+      <p>Faz muuuito tempo, existia um império gigante chamado Império Romano. Um dia, o chefe de tudo (um imperador chamado Teodósio) resolveu dividir esse império em dois pedaços, um pro lado do pôr do sol e outro pro lado do nascer do sol.</p>
+    </div>
+    <div class="kc-page c2">
+      <span class="kc-icon">🧱</span>
+      <h4>A Queda de um Gigante</h4>
+      <p>O pedaço do lado do pôr do sol foi ficando fraquinho, e um monte de povos de fora foram chegando. No ano 476, esse pedaço... caiu! Que nem uma torre de blocos que desaba. Foi nesse dia que começou a "Idade Média".</p>
+    </div>
+    <div class="kc-page c3">
+      <span class="kc-icon">🏛️</span>
+      <h4>O Outro Lado Não Caiu</h4>
+      <p>Mas o outro pedaço, o do nascer do sol, não caiu junto! Ele continuou de pé por quase mil anos a mais, até o ano 1453.</p>
+    </div>
+    <div class="kc-page c4">
+      <span class="kc-icon">📜</span>
+      <h4>Coisas que Ficaram</h4>
+      <p>Mesmo com a queda, nem tudo sumiu. Ficaram as leis dos romanos, o jeito deles de falar (que depois virou o português e outras línguas!) e a religião católica.</p>
+    </div>
+    <div class="kc-page c5">
+      <span class="kc-icon">🌳</span>
+      <h4>Coisas que Chegaram</h4>
+      <p>E os povos de fora trouxeram coisas novas: gostavam mais de morar no campo, resolviam as coisas do jeito que "sempre se fez" (sem escrever regras) e formavam grupos de guerreiros super leais ao chefe deles.</p>
+    </div>
+    <div class="kc-page c6">
+      <span class="kc-icon">🌾</span>
+      <h4>De Onde Vem o Servo</h4>
+      <p>Antes, muita gente em Roma trabalhava como escrava — como se fossem "coisas" que podiam ser vendidas, o que é muito errado. Isso foi ficando difícil de continuar, e foi surgindo outro jeito: pessoas presas a um pedaço de terra, que não podiam ser vendidas, mas também não podiam ir embora. Essas pessoas eram os servos.</p>
+    </div>
+    <div class="kc-page c7">
+      <span class="kc-icon">💧</span>
+      <h4>Clóvis e os Francos</h4>
+      <p>Um povo chamado francos se instalou onde hoje é a França. O rei deles, Clóvis, decidiu virar católico — isso criou um "time" bem forte entre o rei e a Igreja.</p>
+    </div>
+    <div class="kc-page c1">
+      <span class="kc-icon">⚔️</span>
+      <h4>A Batalha Que Parou um Avanço</h4>
+      <p>Em 732, os francos venceram uma batalha bem importante, em Poitiers, e com isso pararam outro povo (os árabes, que a gente vai conhecer daqui a pouco) de continuar avançando por ali.</p>
+    </div>
+    <div class="kc-page c2">
+      <span class="kc-icon">👑</span>
+      <h4>Carlos Magno, o Grandão</h4>
+      <p>Anos depois veio um rei franco muito famoso: Carlos Magno! Ficou tão importante que, no ano 800, o próprio papa colocou uma coroa na cabeça dele. Só que, quando ele morreu, ninguém segurou esse império gigante sozinho — e ele foi se espalhando em pedacinhos menores.</p>
+    </div>
+
+    <div class="kc-chapter">Capítulo 2 · O Mundo dos Feudos</div>
+
+    <div class="kc-page c3">
+      <span class="kc-icon">🏰</span>
+      <h4>Pedacinhos de Terra pra Cada Um</h4>
+      <p>Sem um chefão só cuidando de tudo, e com gente de fora atacando de novo (vikings do mar, árabes do sul, húngaros do leste!), cada senhor forte ficou responsável só pelo pedacinho de terra dele. Esse pedaço se chama feudo — e é daí que vem a palavra feudalismo!</p>
+    </div>
+    <div class="kc-page c4">
+      <span class="kc-icon">🤝</span>
+      <h4>O Combinado entre os Senhores</h4>
+      <p>Tinha uma regrinha entre os senhores: "eu te empresto essa terra, e você promete me ajudar quando eu precisar!" Que nem quando a gente empresta um brinquedo, mas o amigo promete ajudar depois.</p>
+    </div>
+    <div class="kc-page c5">
+      <span class="kc-icon">🎭</span>
+      <h4>Três Times, Três Trabalhos</h4>
+      <p>As pessoas eram divididas em três "times", e você já nascia sabendo em qual ia jogar — não dava pra trocar depois! Time 1: os padres, que rezavam. Time 2: os nobres e cavaleiros, que guerreavam e protegiam. Time 3: os camponeses, que plantavam e trabalhavam pra alimentar todo mundo. E as pessoas achavam que isso era assim porque Deus tinha decidido.</p>
+    </div>
+    <div class="kc-page c6">
+      <span class="kc-icon">🎁</span>
+      <h4>O Que os Camponeses Tinham que Dar</h4>
+      <p>Os camponeses trabalhavam bastante, mas também tinham que dar bastante coisa pro senhor: dias de trabalho de graça, um pedaço da própria comida que plantavam, um dinheirinho só por usar o moinho dele, e até uma taxinha pra Igreja. Não era nada fácil ser camponês naquela época!</p>
+    </div>
+
+    <div class="kc-chapter">Capítulo 3 · O Mundo Lá Fora e o Fim de uma Era</div>
+
+    <div class="kc-page c7">
+      <span class="kc-icon">🐫</span>
+      <h4>Um Outro Povo, Bem Longe</h4>
+      <p>Bem longe dali, numa terra de deserto, vivia um povo chamado árabes, organizado em várias tribos, e a maioria acreditava em vários deuses diferentes.</p>
+    </div>
+    <div class="kc-page c1">
+      <span class="kc-icon">🌙</span>
+      <h4>Um Novo Jeito de Acreditar</h4>
+      <p>No século 7, um homem chamado Maomé começou a ensinar uma religião nova: o Islamismo. Ele precisou se mudar de uma cidade pra outra — essa mudança é tão importante que virou o "ano 1" do calendário dos muçulmanos!</p>
+    </div>
+    <div class="kc-page c2">
+      <span class="kc-icon">🔤</span>
+      <h4>Árabe Não é a Mesma Coisa que Muçulmano</h4>
+      <p>Isso é importante: "árabe" é de onde a pessoa é (um povo). "Muçulmano" é no que a pessoa acredita (uma religião). Nem todo árabe é muçulmano — e, com o tempo, gente de vários outros lugares também virou muçulmana, sem ser árabe.</p>
+    </div>
+    <div class="kc-page c3">
+      <span class="kc-icon">📚</span>
+      <h4>Um Reino Cheio de Sabedoria</h4>
+      <p>Enquanto a Europa tava meio parada em criar coisas novas, esse povo aprendia um montão — matemática, remédios, ciência! Eles até guardaram livros importantíssimos dos gregos e romanos antigos que quase se perderam. E deixavam gente de outras religiões continuar acreditando no que quisesse, desde que pagasse um impostinho — bem diferente da Europa, que era bem mais brigona com quem pensava diferente.</p>
+    </div>
+    <div class="kc-page c4">
+      <span class="kc-icon">🔍</span>
+      <h4>Nem Todo Mundo Via Assim</h4>
+      <p>Só que muitos europeus, quando escreviam sobre esse povo, falavam coisas injustas — chamavam a religião deles de "ruim" e o povo de "ignorante", só porque era diferente do que estavam acostumados. Isso tem um nome: etnocentrismo, quando a gente acha que o nosso jeito é o único certo. Por isso, quando lemos uma história antiga, vale sempre perguntar: quem escreveu isso, e será que essa pessoa tava sendo justa?</p>
+    </div>
+    <div class="kc-page c5">
+      <span class="kc-icon">🏘️</span>
+      <h4>A Cidade Voltou a Crescer</h4>
+      <p>Com o tempo, surgiram jeitos melhores de plantar, e sobrava mais comida. Isso fez o comércio crescer de novo, e foram surgindo cidades novas cheias de gente trabalhando em oficinas. Aos poucos, os feudos foram ficando menos importantes, porque agora dava pra comprar coisas de fora também.</p>
+    </div>
+    <div class="kc-page c6">
+      <span class="kc-icon">⚖️</span>
+      <h4>Um Tribunal Bem Assustador</h4>
+      <p>A Igreja criou um tribunal pra julgar quem pensava "diferente demais". Uma menina corajosa, Joana d'Arc, que ajudou a liderar soldados numa guerra, foi julgada e condenada injustamente por esse tribunal. Só bem depois, quando já não fazia mais diferença pra quem mandava, ela foi "perdoada".</p>
+    </div>
+    <div class="kc-page c7">
+      <span class="kc-icon">💔</span>
+      <h4>Tudo Começou a Desmoronar</h4>
+      <p>Aí vieram tempos bem difíceis: uma fome enorme, depois uma doença muito contagiosa que deixou um montão de gente doente, e ainda uma guerra que durou mais de 100 anos! Ficou tudo tão bagunçado que as pessoas cansaram de ter vários chefinhos espalhados — e passaram a preferir ter só UM rei grande cuidando de tudo de novo.</p>
+    </div>
+
+  </div>
+  <div class="kc-end">E foi mais ou menos assim, entre a queda de um império bem antigo e a queda de outro, bem depois, que o mundo dos castelos e feudos aconteceu! 🌟</div>
+</div>
+
+<button class="mode-toggle" onclick="toggleMode()"><span id="modeIcon">🌙</span></button>
+
+<script>
+  // ---- Tabs ----
+  function switchTab(tab){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('tab-'+tab).classList.add('active');
+    document.getElementById('panel-'+tab).classList.add('active');
+    document.getElementById('subnav').style.display = (tab==='guia') ? 'flex' : 'none';
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+
+  // ---- Accordions (shared: cadeias causais + simulado) ----
+  function toggleAccordion(header){
+    const item = header.closest('.chain-item, .sim-question');
+    const group = item.parentElement;
+    const wasOpen = item.classList.contains('open');
+    group.querySelectorAll('.open').forEach(el=>el.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  // ---- Mode toggle (in-memory only; no persistent storage in this environment) ----
+  let currentMode = 'dark';
+  function toggleMode(){
+    currentMode = currentMode === 'dark' ? 'light' : 'dark';
+    document.body.classList.toggle('light-mode', currentMode === 'light');
+    document.getElementById('modeIcon').textContent = currentMode === 'dark' ? '🌙' : '☀️';
+  }
+
+  // ---- Scroll progress bar ----
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const height = h.scrollHeight - h.clientHeight;
+    document.getElementById('progressBar').style.width = height>0 ? (scrolled/height*100)+'%' : '0%';
+  }
+
+  // ---- Scroll spy ----
+  const links = Array.from(document.querySelectorAll('.subnav-link'));
+  const sections = links.map(l=>document.querySelector(l.getAttribute('href')));
+  function updateSpy(){
+    let current = sections[0];
+    sections.forEach(sec=>{
+      if(sec && window.scrollY >= sec.offsetTop - 200) current = sec;
+    });
+    links.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+current.id));
+  }
+
+  window.addEventListener('scroll', ()=>{ updateProgress(); updateSpy(); }, {passive:true});
+
+  // ---- Reveal on scroll ----
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  updateProgress();
+  updateSpy();
+</script>
+</body>
+</html>
